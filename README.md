@@ -46,3 +46,5 @@ Total booking dihitung di server (harga × jumlah orang), kode booking unik `NWx
 ## Catatan data
 Destinasi id 10–13, 17, 18 mengikuti website lama; id 1–6 adalah contoh tambahan.
 Ciater belum punya foto (memakai placeholder) — upload dari admin.
+
+hallo
