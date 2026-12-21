@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Pindai semua Blade supaya class yang dipakai ikut dibuild */
+@source "../views";
+@source "../../public/js/app.js";
+/* class yang dibuat di PHP (mis. badge rating di model) */
+@source "../../app";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+  --color-forest: #0f2d1a;
+  --animate-fade-up: fade-up .6s ease both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-gray-900 antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  [x-cloak], .hidden-until-js { display: none; }
+}
+
+@layer components {
+  /* Tailwind v4: class custom tidak bisa di-@apply oleh class lain, jadi basis tombol dibagi lewat selector gabungan */
+  .btn, .btn-green, .btn-outline, .btn-ghost, .btn-danger {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+  .btn-green { @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+  .btn-outline { @apply border border-brand-600 text-brand-700 hover:bg-brand-50; }
+  .btn-ghost { @apply text-gray-600 hover:bg-gray-100; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-gray-700; }
+  .input { @apply block w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25; }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/25; }
+  .field-error { @apply mt-1 text-xs text-red-600; }
+
+  .card { @apply rounded-2xl border border-gray-100 bg-white shadow-sm; }
+  .section { @apply py-16 sm:py-20; }
+  .section-badge { @apply inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700; }
+  .section-title { @apply font-display text-3xl font-bold text-gray-900 sm:text-4xl; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  .table-admin th { @apply whitespace-nowrap bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500; }
+  .table-admin td { @apply px-4 py-3 text-sm text-gray-700 align-middle; }
+  .table-admin tbody tr { @apply border-t border-gray-100 hover:bg-gray-50/60; }
+}
